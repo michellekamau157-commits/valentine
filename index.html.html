@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine? 💗</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes doodleWobble {
+      0% { transform: rotate(-1deg); }
+      50% { transform: rotate(1.5deg) scale(1.02); }
+      100% { transform: rotate(-1deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .heart-fall {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 10;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border: 4px solid #ff4d6d;
+      border-radius: 40px 15px 40px 15px; 
+      box-shadow: 10px 10px 0px rgba(255, 77, 109, 0.2);
+      max-width: 400px;
+      z-index: 2;
+      position: relative;
+      animation: doodleWobble 3s ease-in-out infinite;
+    }
+
+    .flork-main {
+      width: 180px;
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+
+    h1 { color: #ff4d6d; font-size: 26px; margin-top: 0; }
+    h2 { color: #ff4d6d; }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: 2px solid #ff4d6d;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yes { background-color: #ff4d6d; color: white; animation: doodleWobble 0.6s infinite; }
+    #no { background-color: #f0f0f0; color: #888; position: relative; }
+
+    .flork-group { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+    .flork-mini { width: 130px; animation: float 2s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainCard">
+    <h1>Hey My Love, it's M💖</h1>
+    <img src="flork1.png" alt="Flork I U" class="flork-main">
+    <p>I have a little question for you..</p>
+    <h2>Will you be my Valentine? 😝🌹</h2>
+    <button id="yes" onclick="yesClicked()">YES 💕</button>
+    <button id="no" onmouseover="moveNo()">No 😢</button>
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function yesClicked() {
+      setInterval(createHeart, 300);
+      document.body.innerHTML = `
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; background:linear-gradient(to right, #ff9a9e, #fad0c4); text-align:center; padding: 20px;">
+          <h1 style="color:white; font-size:45px; animation: doodleWobble 0.4s infinite; z-index: 11;">YAYYYY! 💃🏽💖</h1>
+          <div class="flork-group" style="z-index: 11;">
+            <img src="flork2.png" class="flork-mini" alt="Flork Heart">
+            <img src="flork3.png" class="flork-mini" alt="Flork Shy" style="animation-delay: 0.5s;">
+          </div>
+          <p style="color:white; font-size:24px; max-width: 500px; line-height: 1.6; z-index: 11;">
+            I knew you'd be smiling all through this! 🥹💗<br>
+            <strong>I Love You Tee!!</strong> 💖💗😘
+          </p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
